@@ -41,6 +41,15 @@ class PdfParserTest {
     }
 
     @Test
+    fun parsePdfPagesMatchesWholeDocumentText() {
+        val file = fixture("filters_encodings.pdf")
+        val pages = PdfParser.parsePdfPages(file)
+        assertTrue(pages.isNotEmpty())
+        val rebuilt = pages.mapIndexed { i, text -> "---Page ${i + 1}:\n$text\n" }.joinToString("")
+        assertEquals(PdfParser.parserPdf(file), rebuilt)
+    }
+
+    @Test
     fun fileStructureVariants() {
         val expected = parse("filters_encodings.pdf")
         for (name in listOf("object_streams.pdf", "broken_xref.pdf", "no_xref.pdf")) {
