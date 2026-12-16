@@ -58,6 +58,8 @@ data class Settings(
     val autoCompressThreshold: Float = 0.8f,
     val ocrModelId: Uuid = Uuid.random(),
     val ocrPrompt: String = DEFAULT_OCR_PROMPT,
+    // PDF添付時、抽出テキストに加えてページ画像も併送するか（vision対応モデルのみ有効）
+    val enablePdfPageImages: Boolean = true,
     val assistantId: Uuid = DEFAULT_ASSISTANT_ID,
     val providers: List<ProviderSetting> = DEFAULT_PROVIDERS,
     val assistants: List<Assistant> = DEFAULT_ASSISTANTS,

@@ -30,18 +30,29 @@ import kotlin.math.roundToInt
  * tables, layout and handwriting remain visible in the image. The rendered
  * images exist only in this transient request copy as data URLs; they are not
  * written to conversation history or persistent storage. Non-vision models
- * keep the previous text-only behaviour (in particular, no OCR fan-out).
+ * keep the previous text-only behaviour (in particular, no OCR fan-out), as
+ * does turning off [me.rerere.rikkahub.data.datastore.Settings.enablePdfPageImages]
+ * in settings (in that case pages are not rendered at all).
  */
 object DocumentAsPromptTransformer : InputMessageTransformer {
     internal const val MAX_PDF_PAGE_IMAGES = 20
     internal const val PDF_PAGE_IMAGE_MAX_DIMENSION = 1600
     internal const val PDF_PAGE_IMAGE_JPEG_QUALITY = 80
 
+    /** Page images are sent only when enabled in settings and the model accepts images. */
+    internal fun shouldSendPdfPageImages(
+        enabledInSettings: Boolean,
+        modelSupportsImages: Boolean,
+    ): Boolean = enabledInSettings && modelSupportsImages
+
     override suspend fun transform(
         ctx: TransformerContext,
         messages: List<UIMessage>,
     ): List<UIMessage> {
-        val modelSupportsImages = Modality.IMAGE in ctx.model.inputModalities
+        val modelSupportsImages = shouldSendPdfPageImages(
+            enabledInSettings = ctx.settings.enablePdfPageImages,
+            modelSupportsImages = Modality.IMAGE in ctx.model.inputModalities,
+        )
         return withContext(Dispatchers.IO) {
             messages.map { message ->
                 if (message.parts.none { it is UIMessagePart.Document }) {

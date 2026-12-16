@@ -1825,6 +1825,8 @@
   <string name="workspace_ssh_editor_target_host_key">伺服器主機金鑰</string>
   <string name="workspace_ssh_editor_jump_host_key_confirm">確認跳板主機金鑰</string>
   <string name="workspace_ssh_editor_jump_host_key_changed">跳板主機金鑰已變更</string>
+  <string name="setting_display_page_pdf_page_images_title">傳送 PDF 頁面圖片</string>
+  <string name="setting_display_page_pdf_page_images_desc">附加 PDF 時，除擷取的文字外還傳送每頁的渲染圖片（僅限支援視覺的模型）。關閉後僅傳送擷取的文字</string>
   <string name="setting_display_page_auto_compress_title">自動壓縮上下文</string>
   <string name="setting_display_page_auto_compress_desc">回覆後，當上下文使用量超過設定比例時，自動將歷史記錄壓縮為摘要</string>
   <string name="setting_display_page_auto_compress_threshold_title">觸發比例</string>

@@ -1829,6 +1829,8 @@ mDNS 地址：使用 .local 主机名，同一网络中的其他设备可通过�
   <string name="assistant_page_local_tools_phone_use_restart_service">请在无障碍设置中将 \"RikkaHub Phone Use\" 关闭再重新打开</string>
   <string name="assistant_page_local_tools_phone_use_floating_window_required">请先开启后台悬浮窗</string>
   <string name="phone_use_accessibility_description">启用 Phone Use 工具后，允许 AI 助手读取屏幕并为您执行点按、滑动和文本输入。除非助手正在运行您请求的任务，否则不会执行任何操作。</string>
+  <string name="setting_display_page_pdf_page_images_title">发送 PDF 页面图片</string>
+  <string name="setting_display_page_pdf_page_images_desc">附加 PDF 时，除提取的文本外还发送每页的渲染图片（仅限支持视觉的模型）。关闭后仅发送提取的文本</string>
   <string name="setting_display_page_auto_compress_title">自动压缩上下文</string>
   <string name="setting_display_page_auto_compress_desc">回复后，当上下文使用率超过设定比例时，自动将历史记录压缩为摘要</string>
   <string name="setting_display_page_auto_compress_threshold_title">触发比例</string>

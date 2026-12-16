@@ -77,6 +77,7 @@ class SettingsFieldsTest {
         assertEquals(null, settings.selectedASRProviderId)
         assertEquals(null, settings.memoryModelId)
         assertEquals(true, settings.dynamicColor)
+        assertEquals(true, settings.enablePdfPageImages)
         assertEquals(8080, settings.webServerPort)
     }
 
@@ -137,6 +138,7 @@ private val SAMPLE = Settings(
     suggestionPrompt = "suggestion",
     ocrModelId = id(5),
     ocrPrompt = "ocr",
+    enablePdfPageImages = false,
     enableAutoCompress = false,
     autoCompressThreshold = 0.9f,
     assistantId = id(20),
@@ -195,6 +197,7 @@ private val STORED_KEYS = setOf(
     "suggestion_prompt",
     "ocr_model",
     "ocr_prompt",
+    "enable_pdf_page_images",
     "enable_auto_compress",
     "auto_compress_threshold",
     "providers",

@@ -145,6 +145,19 @@ fun SettingPreferencesGeneralPage(vm: SettingVM = koinViewModel()) {
             item {
                 CardGroup {
                     switchItem(
+                        checked = settings.enablePdfPageImages,
+                        onCheckedChange = {
+                            vm.updateSettings { latest -> latest.copy(enablePdfPageImages = it) }
+                        },
+                        supportingContent = { Text(stringResource(R.string.setting_display_page_pdf_page_images_desc)) },
+                        headlineContent = { Text(stringResource(R.string.setting_display_page_pdf_page_images_title)) },
+                    )
+                }
+            }
+
+            item {
+                CardGroup {
+                    switchItem(
                         checked = displaySetting.showMessageJumper,
                         onCheckedChange = { updateDisplaySetting(displaySetting.copy(showMessageJumper = it)) },
                         supportingContent = { Text(stringResource(R.string.setting_display_page_show_message_jumper_desc)) },
