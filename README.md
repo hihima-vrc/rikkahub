@@ -14,6 +14,32 @@ Click to join our Discord server 👉 [【RikkaHub】](https://discord.gg/9weBqx
   <img src="docs/img/poster.png" alt="RikkaHub" width="800" />
 </div>
 
+## 🧪 Fork note: PDF page images
+
+> [!NOTE]
+> This branch is an unofficial fork of [RikkaHub](https://github.com/rikkahub/rikkahub). It is not affiliated with or supported by the upstream project. For the official app and upstream issues, please use the upstream repository.
+
+Upstream RikkaHub extracts text from attached PDFs and sends that text to the model. This fork can also send a rendered image of each PDF page, so a vision-capable model can use both sources:
+
+- extracted text for exact wording and numbers;
+- page images for figures, tables, formulas, layout, and handwriting.
+
+The text and image for each page are sent together in page order. Page images are rendered locally as JPEGs with a maximum long edge of 1600 px.
+
+### Settings and limits
+
+- Enable or disable the feature in **Settings → General settings → Send PDF Page Images**. It is enabled by default.
+- When disabled, or when the selected model does not support image input, PDFs are sent as extracted text only, as in upstream RikkaHub.
+- Images are included for at most the first 20 pages. The extracted text for the full PDF is still included, and the prompt notes when later page images are omitted.
+- Generated page images are used for the request and are not added to the saved conversation history.
+- Sending page images increases token usage, latency, and potentially API cost. Disable the setting for long or text-only PDFs when the images are not needed.
+
+### 日本語
+
+このブランチでは、PDFを添付したときに抽出テキストだけでなく、ページ画像もvision対応モデルへ一緒に送信できます。文字や数値は抽出テキスト、図表・数式・レイアウト・手書きはページ画像から読み取るための機能です。
+
+「設定 → 一般設定 → PDFのページ画像も送信」でオン/オフでき、デフォルトはオンです。オフの場合や画像入力に対応していないモデルでは、従来どおり抽出テキストだけを送信します。画像を送るのは最大20ページまでです。
+
 ## 🚀 Download
 
 🔗 [Download from Website](https://rikka-ai.com/download) (Recommended)
